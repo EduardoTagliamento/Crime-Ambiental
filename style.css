@@ -1,0 +1,47 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+}
+
+table {
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+
+th {
+    background: #333;
+    color: white;
+}
+
+td, th {
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+.paginacao {
+    margin-top: 20px;
+}
+
+.paginacao a {
+    text-decoration: none;
+    padding: 8px 15px;
+    margin: 0 5px;
+    background: #333;
+    color: white;
+    border-radius: 5px;
+}
+
+.paginacao a:hover {
+    background: #555;
+}

@@ -1,0 +1,12 @@
+CREATE DATABASE jogo DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE jogo;
+
+CREATE TABLE ranking (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(50) NOT NULL,
+    vida INT NOT NULL,
+    tempo FLOAT NOT NULL,
+    venceu TINYINT(1) NOT NULL,
+    data_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Crime Ambiental</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body { background: #222; color: #fff; }
+        .navbar-nav .nav-item.active .nav-link {
+            background-color: #444 !important;
+            border-radius: 5px;
+        }
+        .conteudo-aba { display: none; padding: 20px; }
+        iframe { border: none; }
+        #climaInfo { background: #333; padding: 15px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="#">Crime Ambiental</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item active" id="abaJogo"><a class="nav-link" href="#">Jogo</a></li>
+                <li class="nav-item" id="abaRanking"><a class="nav-link" href="#">Ranking</a></li>
+                <li class="nav-item" id="abaClima"><a class="nav-link" href="#">Alerta Clima</a></li>
+                <li class="nav-item" id="abaODS13"><a class="nav-link" href="#">ODS 13</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div id="conteudoJogo" class="conteudo-aba">
+        <iframe src="jogo/index.html" width="960" height="600"></iframe>
+    </div>
+
+    <div id="conteudoRanking" class="conteudo-aba">
+        <iframe src="ranking.php" width="100%" height="600"></iframe>
+    </div>
+    <div id="conteudoClima" class="conteudo-aba">
+        <h3>🌦️ Clima local</h3>
+        <div id="climaInfo">Obtendo localização...</div>
+    </div>
+    <div id="conteudoODS13" class="conteudo-aba">
+        <h2>ODS 13 – Ação Contra a Mudança Global do Clima</h2>
+        <p>A ODS 13 busca combater as alterações climáticas e seus impactos.</p>
+        <ul>
+            <li>Reduzir emissão de gases de efeito estufa</li>
+            <li>Promover energias limpas</li>
+            <li>Incentivar conscientização ambiental</li>
+        </ul>
+        <p>Participe das ações ambientais e ajude a preservar o planeta!</p>
+    </div>
+    <script>
+        const abas = ["Jogo", "Ranking", "Clima", "ODS13"];
+        abas.forEach(aba => {
+            document.getElementById("aba" + aba).addEventListener("click", () => {
+                abas.forEach(a => {
+                    document.getElementById("conteudo" + a).style.display = "none";
+                    document.getElementById("aba" + a).classList.remove("active");
+                });
+                document.getElementById("conteudo" + aba).style.display = "block";
+                document.getElementById("aba" + aba).classList.add("active");
+            });
+        });
+        document.getElementById("conteudoJogo").style.display = "block";
+        function obterClima(lat, lon) {
+            let apiKey = "30523a5a96d14b16d9483f77dab00603"; 
+            let url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric&lang=pt_br`;
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("climaInfo").innerHTML = `
+                        <h4>${data.name}</h4>
+                        <p>Temperatura: ${data.main.temp} °C</p>
+                        <p>Condição: ${data.weather[0].description}</p>
+                        <p>Umidade: ${data.main.humidity}%</p>
+                    `;
+                })
+                .catch(err => {
+                    document.getElementById("climaInfo").innerHTML = "Erro ao obter clima.";
+                    console.error(err);
+                });
+        }
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function(pos) {
+                    obterClima(pos.coords.latitude, pos.coords.longitude);
+                },
+                function(err) {
+                    document.getElementById("climaInfo").innerHTML = "Não foi possível obter a localização.";
+                }
+            );
+        } else {
+            document.getElementById("climaInfo").innerHTML = "Geolocalização não suportada.";
+        }
+    </script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
